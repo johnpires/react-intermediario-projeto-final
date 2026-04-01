@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.pagina-tarefas {
+  padding: 40px 20px;
+}
+
+.pagina-tarefas__cabecalho {
+  margin-bottom: 30px;
+}
+
+.pagina-tarefas__cabecalho h1 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.estatisticas {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.estatisticas span {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.estatisticas .alerta {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.btn-primario {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+  background-color: #0056b3;
+}
+
+.form-tarefa {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 24px;
+}
+
+.form-tarefa h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  border-color: #007bff;
+}
+
+.erro {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.campo-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-tarefa__acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.form-tarefa__acoes button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.form-tarefa__acoes button:first-child {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.form-tarefa__acoes button:first-child:hover {
+  background-color: #e0e0e0;
+}
+
+.filtros {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.campo-busca {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.filtros select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 150px;
+}
+
+.lista-vazia {
+  text-align: center;
+  color: #888;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.lista-tarefas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarefa {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+.tarefa:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.tarefa--concluida {
+  opacity: 0.7;
+}
+
+.tarefa__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarefa input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tarefa__titulo {
+  flex: 1;
+  cursor: pointer;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.tarefa--concluida .tarefa__titulo {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.tarefa__input-edicao {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.tarefa__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tarefa__prioridade {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
+.tarefa__acoes button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.tarefa__acoes button:hover {
+  background-color: #f0f0f0;
+}
+
+.tarefa__descricao {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .campo-linha {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+
+  .filtros select,
+  .campo-busca {
+    width: 100%;
+  }
+
+  .tarefa__cabecalho {
+    flex-wrap: wrap;
+  }
+
+  .tarefa__acoes {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 8px;
+  }
+}
